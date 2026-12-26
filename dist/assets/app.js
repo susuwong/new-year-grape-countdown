@@ -9,6 +9,7 @@
   var BOX_TOP = 60, BOX_H = 745; // 设计稿里内容所占的纵向范围
   var BELL_GAP = 3, BELLS = 12, RITUAL = BELL_GAP * BELLS;
   var BLUE_R = 226, DOME_R = 430;
+  var LIFT = 40;                // 画面整体上移的像素
   var calm = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
 
   /* ---------- 小工具函数 ---------- */
@@ -28,7 +29,7 @@
   function sway(sec, speed) { return calm ? 0 : Math.sin(sec * speed); }
 
   /* ---------- 画面元素 ---------- */
-  var view = { s: 1, ox: 0, oy: 0 };
+  var view = { s: 1, ox: 0, oy: 0, base: 0, top: 0 };
   var sprites = [];
 
   function Sprite(el) {
@@ -128,9 +129,18 @@
     var room = Math.max(200, (h - top - bottom) * 0.95);
     view.s = Math.min(w / 390, room / BOX_H);
     view.ox = (w - 390 * view.s) / 2;
-    view.oy = top + (h - top - bottom - BOX_H * view.s) / 2 - BOX_TOP * view.s;
+    view.top = top; view.base = top + (h - top - bottom - BOX_H * view.s) / 2 - BOX_TOP * view.s;
     backButton.style.top = top + 8 + 'px';
     sprites.forEach(function (sp) { sp.size(); });
+  }
+
+  // 每个画面最高处的图形在设计稿里的位置。屏幕太矮时少移一点，不让葡萄顶出屏幕或被顶部按钮挡住
+  var PEAKS = [[-Infinity, 146], [-15, 74], [-5, 50], [0, 108], [RITUAL, 58]];
+  function lift(x) {
+    var now = 0, i;
+    function room(peak) { return clamp(view.base + peak * view.s - view.top - 4, 0, LIFT * Math.max(1, view.s)); }
+    for (i = 0; i < PEAKS.length && PEAKS[i][0] <= x; i++) { now = i ? mix(now, room(PEAKS[i][1]), ease((x - PEAKS[i][0]) / 0.4)) : room(PEAKS[i][1]); }
+    view.oy = view.base - now;
   }
 
   /* ---------- 小红书客户端能力，没有时静默跳过 ---------- */
@@ -166,11 +176,12 @@
       [[0.5, 0.26, 2.4], [1, 0.34, 2.1], [1.19, 0.17, 1.6], [1.5, 0.12, 1.3], [2, 0.2, 1.1], [2.67, 0.09, 0.7], [3.01, 0.07, 0.5], [4.1, 0.05, 0.3]]
         .forEach(function (p) { tone(at, 392 * p[0], p[1], 0.006, p[2]); });
     },
+    minute: function (at) { [784, 784, 1175].forEach(function (f, i) { tone(at + i * 0.17, f, 0.2, 0.008, i > 1 ? 0.7 : 0.16, 'triangle'); }); },
     ready: function (at) { [659, 880].forEach(function (f, i) { tone(at + i * 0.14, f, 0.16, 0.01, 0.3, 'triangle'); }); },
     on: function (at) { [523, 784].forEach(function (f, i) { tone(at + i * 0.09, f, 0.16, 0.01, 0.22, 'triangle'); }); },
     happy: function (at) { [523, 659, 784, 1047, 1319].forEach(function (f, i) { tone(at + i * 0.1, f, 0.17, 0.01, i > 2 ? 1.2 : 0.5, 'triangle'); }); }
   };
-  var CUES = [[-15, 'ready'], [RITUAL, 'happy']];
+  var CUES = [[-60, 'minute'], [-15, 'ready'], [RITUAL, 'happy']];
   for (var b = 0; b < BELLS; b++) { CUES.push([b * BELL_GAP, 'bell']); }
 
   function newBus() { // 换一条总线，旧总线上还没播完的声音立刻停掉
@@ -355,6 +366,7 @@
     var now = Date.now(), real = realTarget(now);
     if (preview && real - now <= 60000 && real > now) { endPreview(); } // 真正的跨年优先
     var target = preview || real, x = (now - target) / 1000;
+    lift(x);
     if (x < -60) { enter('A'); drawCountdown(x, now, (now - born) / 1000); }
     else if (x < 0) { enter('B'); drawLastMinute(x); }
     else if (x < RITUAL) { enter('C'); drawWishes(x); }

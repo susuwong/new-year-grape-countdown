@@ -1,6 +1,6 @@
 {
   "name": "new-year-grape-countdown",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "private": true,
   "description": "A New Year countdown with 12 grapes, 12 chimes and 12 wishes",
   "scripts": { "test": "cd test && node live.js" },

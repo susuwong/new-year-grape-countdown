@@ -7,7 +7,7 @@ A playful New Year countdown inspired by the Spanish tradition of *las doce uvas
 ## What it does
 
 1. **Countdown.** A smiling clock counts down the days, hours, minutes and seconds to midnight on January 1. A small grape rolls around the dial as the second hand.
-2. **Last 60 seconds.** The seconds fill the screen. At 15 seconds it says 拿起葡萄 ("pick up your grapes"), and at 5 seconds 准备 ("get ready").
+2. **Last 60 seconds.** A short cue plays and the seconds fill the screen. At 15 seconds it says 拿起葡萄 ("pick up your grapes"), and at 5 seconds 准备 ("get ready").
 3. **Midnight.** The bell rings 12 times, once every 3 seconds. With each chime a different grape in a party hat pops up with the month and "my wish is…".
 4. **Happy New Year.** All 12 grapes come back as one bunch.
 
