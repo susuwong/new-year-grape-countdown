@@ -1,4 +1,4 @@
-# 12 Grapes Countdown
+# New Year Grape Countdown
 
 A playful New Year countdown inspired by the Spanish tradition of *las doce uvas*: at midnight on New Year's Eve, eat one grape with each of the 12 chimes and make a wish for each month of the coming year.
 
@@ -26,7 +26,7 @@ No install, server or internet connection is needed. Download the repository, ke
 The contents of `dist` are written for the offline mini tool format: `index.html` at the root, no network requests and no inline scripts. Zip the contents, not the folder itself:
 
 ```bash
-cd dist && zip -r ../12-grapes-countdown.zip .
+cd dist && zip -r ../new-year-grape-countdown.zip .
 ```
 
 Test the ZIP in the platform's simulator and on real iPhone and Android devices before submitting it for review.
