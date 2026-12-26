@@ -4,6 +4,8 @@ A playful New Year countdown inspired by the Spanish tradition of *las doce uvas
 
 ![The five main screens: countdown, last minute, pick up your grapes, monthly wish, Happy New Year](docs/preview.png)
 
+**[Play it in your browser](https://susuwong.github.io/new-year-grape-countdown/)**
+
 ## What it does
 
 1. **Countdown.** A smiling clock counts down the days, hours, minutes and seconds to midnight on January 1. A small grape rolls around the dial as the second hand.
@@ -51,6 +53,8 @@ To rebuild after a change:
 pip install -r src/requirements.txt
 python3 src/build.py
 ```
+
+The live page is served from the `gh-pages` branch, which holds a copy of `dist/`.
 
 To run the test (about two minutes):
 
